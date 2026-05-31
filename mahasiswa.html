@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KampusLMS Dashboard Mahasiswa — Pantau tugas, jadwal tutor sebaya resmi, dan E-Learning kampus.">
+  <title>KampusLMS — Dashboard Mahasiswa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/mahasiswa.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/mahasiswa.js" defer></script>
+</head>
+<body class="app-body">
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ════ SIDEBAR ════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigasi Utama">
+    <div class="sidebar__brand">
+      <div class="sidebar__logo-mark" aria-hidden="true">K</div>
+      <span class="sidebar__logo-text">KampusLMS</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <a href="mahasiswa.html" class="sidebar__nav-item sidebar__nav-item--active" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Tugas Saya</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Kalender</span>
+      </a>
+      <!-- Tutor Sebaya — highlighted as special -->
+      <a href="#tutorSection" class="sidebar__nav-item sidebar__nav-item--teal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Tutor Sebaya</span>
+      </a>
+      <!-- E-Learning external link -->
+      <a href="https://elearning.universitaspertamina.ac.id" target="_blank" rel="noopener noreferrer"
+         class="sidebar__nav-item sidebar__nav-item--elearn"
+         aria-label="Buka E-Learning Universitas Pertamina (tab baru)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>E-Learning ↗</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__profile">
+      <div class="sidebar__avatar" style="background:var(--teal-100);display:grid;place-items:center;color:var(--teal-600);font-weight:700;font-size:0.875rem;" aria-hidden="true">RM</div>
+      <div style="min-width:0">
+        <p class="sidebar__name">Reza Maulana</p>
+        <p class="sidebar__role">Mahasiswa · Semester 4</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════ MAIN WRAPPER ════ -->
+  <div class="main-wrapper">
+
+    <!-- ── TOP HEADER ── -->
+    <header class="top-header">
+      <div class="top-header__left">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Buka menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <p class="text-sm" style="color:var(--text-secondary)">Selamat datang kembali 👋</p>
+        <h1 class="text-h2">Reza Maulana</h1>
+      </div>
+      <div class="top-header__right">
+        <div class="load-chip load-chip--warning" id="myLoadChip" aria-label="Beban minggu ini">
+          <span class="load-chip__dot" aria-hidden="true"></span>
+          <span>Beban: <strong id="loadChipValue">72%</strong></span>
+        </div>
+        <!-- Quick E-Learning button -->
+        <a href="https://elearning.universitaspertamina.ac.id" target="_blank" rel="noopener noreferrer"
+           class="btn-secondary" style="font-size:0.8125rem;padding:8px 14px;gap:var(--space-2)"
+           aria-label="Buka E-Learning kampus">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          E-Learning ↗
+        </a>
+        <button class="icon-btn" id="notifBtn" aria-label="Notifikasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot visible" aria-hidden="true"></span>
+        </button>
+        <a href="index.html" class="btn-secondary" style="font-size:0.8125rem;padding:8px 14px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </a>
+      </div>
+    </header>
+
+    <!-- ── PAGE CONTENT ── -->
+    <main class="page-content" id="mainContent">
+
+      <!-- ══ ROW 1: STAT CARDS ══ -->
+      <section class="bento-grid bento-grid--mhs-stats" aria-label="Statistik mahasiswa">
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Tugas Aktif</span>
+            <div class="stat-card__icon stat-card__icon--primary" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+          </div>
+          <p class="stat-card__value">3</p>
+          <p class="stat-card__delta">dari 4 total tugas terdaftar</p>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Tugas Mendesak</span>
+            <div class="stat-card__icon" style="background:var(--error-100);color:var(--error-600);" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <p class="stat-card__value" style="color:var(--error-600)">2</p>
+          <p class="stat-card__delta stat-card__delta--danger">Perlu dikerjakan segera</p>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Sesi Tutor Diikuti</span>
+            <div class="stat-card__icon stat-card__icon--teal" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+          </div>
+          <p class="stat-card__value" style="color:var(--teal-600)">4</p>
+          <p class="stat-card__delta">sesi resmi semester ini</p>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Nilai Rata-rata</span>
+            <div class="stat-card__icon stat-card__icon--success" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+          </div>
+          <p class="stat-card__value">82</p>
+          <p class="stat-card__delta stat-card__delta--up">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+            dari nilai UTS terakhir
+          </p>
+        </div>
+      </section>
+
+      <!-- ══ ROW 2: TIMELINE + TUTOR PANEL ══ -->
+      <section class="bento-grid bento-grid--mhs-main" aria-label="Timeline tugas dan jadwal tutor">
+
+        <!-- ── TASK TIMELINE ── -->
+        <div class="card timeline-card no-hover">
+          <div class="timeline-card__header">
+            <h2 class="text-h3">Timeline Tugas</h2>
+            <div class="timeline-filter" id="timelineFilter" role="group" aria-label="Filter tugas">
+              <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">Semua</button>
+              <button class="filter-btn" data-filter="urgent" aria-pressed="false">⏰ Mendesak</button>
+              <button class="filter-btn" data-filter="done" aria-pressed="false">✅ Selesai</button>
+            </div>
+          </div>
+          <div class="timeline" id="taskTimeline" role="list" aria-label="Daftar tugas"></div>
+        </div>
+
+        <!-- ── JADWAL TUTOR SEBAYA RESMI ── -->
+        <div class="card peer-panel no-hover" id="tutorSection">
+          <div class="peer-panel__header">
+            <div>
+              <h2 class="text-h3">Tutor Sebaya</h2>
+              <p class="text-xs" style="color:var(--text-tertiary);margin-top:2px">Bimbingan Rutin Akademik</p>
+            </div>
+            <span class="badge badge--teal" id="tutorSessionCount">Loading...</span>
+          </div>
+
+          <!-- Official badge -->
+          <div class="tutor-official-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Program Resmi · Pusat Pengembangan Akademik
+          </div>
+
+          <!-- Tutor schedule list -->
+          <div class="tutor-schedule-list" id="tutorScheduleList" role="list" aria-label="Jadwal tutor sebaya">
+            <!-- Populated by mahasiswa.js -->
+          </div>
+          
+          <div class="peer-panel__divider" style="height:1px; background:var(--secondary-300); margin: var(--space-4) 0;"></div>
+          
+          <div class="tutor-requests-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-3)">
+            <div>
+              <h3 class="text-sm" style="font-weight:700;">Usulan Pengadaan Tutor</h3>
+              <p class="text-xs" style="color:var(--text-tertiary);">Butuh 10 suara agar kelas dibuka</p>
+            </div>
+            <button class="btn-secondary" style="font-size:0.75rem; padding:6px 12px" onclick="openVoteTutorModal()">+ Usulkan Matkul</button>
+          </div>
+          <div class="tutor-requests-list" id="tutorRequestsList">
+            <!-- Populated by mahasiswa.js -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ══ ROW 3: E-LEARNING INTEGRATION ══ -->
+      <section aria-label="Integrasi E-Learning" id="eLearningSection">
+        <div class="elearn-integration-card card no-hover">
+
+          <!-- Header -->
+          <div class="elearn-header">
+            <div class="elearn-header__left">
+              <div class="elearn-logo-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <h2 class="text-h3">E-Learning Kampus</h2>
+                <p class="text-xs" style="color:var(--text-secondary)">elearning.universitaspertamina.ac.id</p>
+              </div>
+            </div>
+            <div class="elearn-header__right">
+              <div class="sync-status" aria-label="Status sinkronisasi">
+                <span class="sync-dot sync-dot--synced" id="syncStatusDot" aria-hidden="true"></span>
+                <span class="text-xs" style="color:var(--text-secondary)" id="syncStatusText">Tersinkron · 5 menit lalu</span>
+              </div>
+              <button class="btn-secondary" id="syncBtn" onclick="triggerSync()" style="font-size:0.75rem;padding:6px 12px" aria-label="Sinkronkan data E-Learning">
+                ↻ Sinkronkan
+              </button>
+              <a href="https://elearning.universitaspertamina.ac.id" target="_blank" rel="noopener noreferrer"
+                 class="btn-primary" style="font-size:0.75rem;padding:6px 14px" aria-label="Buka E-Learning di tab baru">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Buka E-Learning ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="elearn-body">
+
+            <!-- Left: Kursus saya -->
+            <div class="elearn-col">
+              <h3 class="text-sm" style="font-weight:700;color:var(--secondary-700);margin-bottom:var(--space-3)">
+                📚 Kursus Saya
+              </h3>
+              <div class="elearn-courses-list" id="eLearningCourses">
+                <!-- Populated by mahasiswa.js -->
+              </div>
+              <a href="https://elearning.universitaspertamina.ac.id/my" target="_blank" rel="noopener noreferrer"
+                 class="btn-ghost" style="font-size:0.75rem;padding:6px 0;margin-top:var(--space-2)">
+                Lihat semua kursus →
+              </a>
+            </div>
+
+            <!-- Divider vertical -->
+            <div class="elearn-divider-v"></div>
+
+            <!-- Right: Notifikasi terbaru -->
+            <div class="elearn-col">
+              <h3 class="text-sm" style="font-weight:700;color:var(--secondary-700);margin-bottom:var(--space-3)">
+                🔔 Aktivitas Terbaru
+              </h3>
+              <div class="elearn-notifs-list" id="eLearningNotifs">
+                <!-- Populated by mahasiswa.js -->
+              </div>
+              <a href="https://elearning.universitaspertamina.ac.id/my/notifications.php" target="_blank" rel="noopener noreferrer"
+                 class="btn-ghost" style="font-size:0.75rem;padding:6px 0;margin-top:var(--space-2)">
+                Lihat semua notifikasi →
+              </a>
+            </div>
+
+          </div><!-- /elearn-body -->
+        </div><!-- /elearn-integration-card -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ════ MODAL: TUTOR SESSION / PEER ROOM ════ -->
+  <div class="modal-backdrop" id="peerRoomBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="text-h3" id="modalTitle">Detail Sesi Tutor Sebaya</h3>
+        <button class="icon-btn" onclick="closeModal('peerRoomBackdrop')" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__footer">
+        <button class="btn-secondary" onclick="closeModal('peerRoomBackdrop')">Tutup</button>
+        <button class="btn-primary" id="confirmJoinBtn">Daftar Hadir</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

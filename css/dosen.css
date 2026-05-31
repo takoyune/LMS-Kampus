@@ -1,0 +1,377 @@
+/* ============================================================
+   dosen.css — KampusLMS Dashboard Dosen
+   Override & layout spesifik halaman dosen
+   ============================================================ */
+
+/* ── BENTO GRID DOSEN ── */
+.bento-grid--stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.bento-grid--main {
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+}
+
+/* ── STAT CARDS ── */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  cursor: default;
+}
+
+.stat-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.stat-card__label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.stat-card__icon--primary { background: var(--primary-100); color: var(--primary-600); }
+.stat-card__icon--success  { background: var(--success-100); color: var(--success-600); }
+.stat-card__icon--warning  { background: var(--warning-100); color: var(--warning-600); }
+.stat-card__icon--teal     { background: var(--teal-100);    color: var(--teal-600); }
+
+.stat-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: var(--space-1) 0 var(--space-1);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card__delta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-card__delta--up     { color: var(--success-600); }
+.stat-card__delta--warn   { color: var(--warning-600); }
+.stat-card__delta--danger { color: var(--error-600); }
+.stat-card__delta--teal   { color: var(--teal-600); }
+.stat-card__delta--neutral { color: var(--secondary-500); }
+
+/* ── COGNITIVE LOAD INDICATOR CARD ── */
+.load-indicator-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.load-indicator-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 4px 6px;
+}
+
+.week-nav__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* ── LOAD ROWS ── */
+.load-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.load-row {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.load-row:hover {
+  background: var(--bg-elevated);
+}
+
+.load-row--full {
+  background: var(--error-50);
+}
+
+.load-row--full:hover {
+  background: var(--error-50);
+}
+
+.load-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.load-row__class {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.load-row__count {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+.load-row__bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.load-row__percent {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Load Legend */
+.load-legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--secondary-300);
+  flex-wrap: wrap;
+}
+
+.load-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot--success { background: var(--success-500); }
+.dot--warning { background: var(--warning-500); }
+.dot--danger  { background: var(--error-500); }
+
+/* ── CREATE ASSIGNMENT CARD ── */
+.create-assignment-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.create-assignment-card .card-title {
+  margin-bottom: var(--space-5);
+}
+
+/* Auto-reject Warning */
+.auto-reject-warning {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  background: var(--error-50);
+  border: 1.5px solid var(--error-500);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+
+  /* Hidden by default */
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  transition:
+    opacity 0.3s ease,
+    max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.3s ease,
+    border-width 0.3s ease;
+}
+
+.auto-reject-warning.visible {
+  opacity: 1;
+  max-height: 200px;
+  padding: var(--space-4);
+  border-width: 1.5px;
+}
+
+.auto-reject-warning__icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.auto-reject-warning__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--error-600);
+  margin-bottom: 4px;
+}
+
+.auto-reject-warning__desc {
+  font-size: 0.8125rem;
+  color: var(--error-600);
+  line-height: 1.5;
+}
+
+/* ── ASSIGNMENT LIST TABLE ── */
+.assignment-list-section {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.assignment-list-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--secondary-300);
+}
+
+.assignment-table-wrap {
+  overflow-x: auto;
+}
+
+.assignment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.assignment-table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-5);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--secondary-300);
+  white-space: nowrap;
+  background: var(--bg-base);
+}
+
+.assignment-table td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--secondary-300);
+  vertical-align: middle;
+}
+
+.assignment-table tr:last-child td {
+  border-bottom: none;
+}
+
+.assignment-table tbody tr {
+  transition: var(--transition-fast);
+}
+
+.assignment-table tbody tr:hover {
+  background: var(--secondary-100);
+}
+
+.assignment-table .col-id {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+
+.assignment-table .col-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assignment-table .col-class {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.assignment-table .col-due {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.assignment-table .col-weight {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1200px) {
+  .bento-grid--stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .bento-grid--main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-grid--stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .load-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .load-row__bar-wrap {
+    width: 100%;
+  }
+}

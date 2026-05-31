@@ -1,0 +1,243 @@
+/* ============================================================
+   login.css — KampusLMS Login Page Styles
+   ============================================================ */
+
+.login-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+.login-split {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  min-height: 100vh;
+}
+
+/* ── BRANDING PANEL (LEFT) ── */
+.login-brand {
+  background: var(--primary-600);
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blob decorations */
+.login-brand::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+  top: -140px;
+  right: -120px;
+  pointer-events: none;
+}
+
+.login-brand::after {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  bottom: -100px;
+  left: -80px;
+  pointer-events: none;
+}
+
+/* Extra decorative circle */
+.login-brand .deco-circle {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+  top: 50%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.login-brand__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand__copy .text-h1 {
+  color: white;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+
+/* Feature list */
+.login-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.login-feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.85);
+}
+
+.login-feature-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.15);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: white;
+}
+
+/* ── FORM PANEL (RIGHT) ── */
+.login-form-panel {
+  display: grid;
+  place-items: center;
+  background: var(--bg-surface);
+  padding: var(--space-8);
+  overflow-y: auto;
+}
+
+.login-form-wrap {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Demo chips */
+.demo-chips {
+  margin-bottom: var(--space-4);
+}
+
+.demo-chips__list {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.demo-chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--secondary-300);
+  background: var(--bg-elevated);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--secondary-700);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.demo-chip:hover {
+  border-color: var(--primary-600);
+  color: var(--primary-600);
+  background: var(--primary-50);
+}
+
+/* Divider */
+.login-divider {
+  position: relative;
+  text-align: center;
+  margin: var(--space-5) 0;
+}
+
+.login-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: var(--secondary-300);
+}
+
+.login-divider span {
+  position: relative;
+  background: var(--bg-surface);
+  padding: 0 var(--space-3);
+}
+
+/* Password field */
+.password-field {
+  position: relative;
+}
+
+.password-field .form-input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.password-toggle:hover {
+  color: var(--text-secondary);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .login-split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-brand {
+    padding: var(--space-8);
+  }
+
+  .login-brand__copy .text-h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-split {
+    grid-template-columns: 1fr;
+  }
+
+  .login-brand {
+    display: none;
+  }
+
+  .login-form-panel {
+    padding: var(--space-6) var(--space-5);
+    place-items: start;
+  }
+
+  .login-form-wrap {
+    padding-top: var(--space-8);
+  }
+}

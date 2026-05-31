@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KampusLMS Dashboard Dosen — Kelola tugas dan monitor beban kognitif mahasiswa.">
+  <title>KampusLMS — Dashboard Dosen</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dosen.css">
+
+  <!-- Scripts -->
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/dosen.js" defer></script>
+</head>
+<body class="app-body">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════
+       SIDEBAR
+       ════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigasi Utama">
+
+    <!-- Brand -->
+    <div class="sidebar__brand">
+      <div class="sidebar__logo-mark" aria-hidden="true">K</div>
+      <span class="sidebar__logo-text">KampusLMS</span>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="sidebar__nav">
+      <a href="dosen.html" class="sidebar__nav-item sidebar__nav-item--active" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Mata Kuliah</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Kalender Tugas</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Laporan Beban</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Mahasiswa</span>
+      </a>
+    </nav>
+
+    <!-- Profile -->
+    <div class="sidebar__profile">
+      <div class="sidebar__avatar" style="background:var(--primary-100); display:grid; place-items:center; color:var(--primary-600); font-weight:700; font-size:0.875rem;" aria-hidden="true">
+        BS
+      </div>
+      <div style="min-width:0">
+        <p class="sidebar__name">Dr. Budi Setiawan</p>
+        <p class="sidebar__role">Dosen — Teknik Kimia</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ════════════════════════════════════
+       MAIN WRAPPER
+       ════════════════════════════════════ -->
+  <div class="main-wrapper">
+
+    <!-- ── TOP HEADER ── -->
+    <header class="top-header">
+      <div class="top-header__left">
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <h1 class="text-h2">Dashboard Dosen</h1>
+        <p class="text-sm" style="color:var(--text-secondary)">Selamat pagi, Dr. Budi Setiawan 👋</p>
+      </div>
+      <div class="top-header__right">
+        <!-- Notification Bell -->
+        <button class="icon-btn" id="notifBtn" aria-label="Notifikasi — ada 3 notifikasi baru">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+        </button>
+        <!-- Logout -->
+        <a href="index.html" class="btn-secondary" style="font-size:0.8125rem; padding: 8px 14px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Keluar
+        </a>
+      </div>
+    </header>
+
+    <!-- ── PAGE CONTENT ── -->
+    <main class="page-content" id="mainContent">
+
+      <!-- ══ ROW 1: STAT CARDS ══ -->
+      <section class="bento-grid bento-grid--stats" aria-label="Ringkasan statistik">
+
+        <!-- Card 1: Total Mahasiswa -->
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Total Mahasiswa</span>
+            <div class="stat-card__icon stat-card__icon--primary" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+          </div>
+          <p class="stat-card__value" id="statTotalStudents">142</p>
+          <p class="stat-card__delta stat-card__delta--up">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+            3 dari semester lalu
+          </p>
+        </div>
+
+        <!-- Card 2: Tugas Aktif -->
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Tugas Aktif</span>
+            <div class="stat-card__icon stat-card__icon--primary" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+          </div>
+          <p class="stat-card__value" id="statActiveAssignments">7</p>
+          <p class="stat-card__delta">3 deadline minggu ini</p>
+        </div>
+
+        <!-- Card 3: Beban Rata-rata -->
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Beban Rata-rata</span>
+            <div class="stat-card__icon stat-card__icon--warning" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+          </div>
+          <p class="stat-card__value" id="statAvgLoad">68%</p>
+          <p class="stat-card__delta stat-card__delta--warn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Mendekati batas aman
+          </p>
+        </div>
+
+        <!-- Card 4: Sesi Tutor Sebaya -->
+        <div class="card stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__label text-sm">Sesi Tutor Sebaya</span>
+            <div class="stat-card__icon stat-card__icon--teal" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="stat-card__value" id="statPeerSessions">12</p>
+          <p class="stat-card__delta stat-card__delta--teal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+            4 dari minggu lalu
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ══ ROW 2: MAIN BENTO ══ -->
+      <section class="bento-grid bento-grid--main" aria-label="Panel utama dosen">
+
+        <!-- ── COGNITIVE LOAD INDICATOR (Wide) ── -->
+        <div class="card load-indicator-card no-hover" id="loadIndicatorCard">
+          <div class="load-indicator-card__header">
+            <div>
+              <h2 class="text-h3">Beban Kognitif Mahasiswa</h2>
+              <p class="text-sm" style="color:var(--text-secondary); margin-top:2px" id="weekLabel">Minggu 20–26 Jan 2025</p>
+            </div>
+            <!-- Week Navigator -->
+            <div class="week-nav" role="group" aria-label="Navigasi minggu">
+              <button class="btn-ghost btn-ghost--icon" id="prevWeek" aria-label="Minggu sebelumnya" title="Minggu sebelumnya">←</button>
+              <span class="week-nav__label" id="weekNavLabel">Minggu Ini</span>
+              <button class="btn-ghost btn-ghost--icon" id="nextWeek" aria-label="Minggu berikutnya" title="Minggu berikutnya">→</button>
+            </div>
+          </div>
+
+          <!-- Load Rows (rendered by JS) -->
+          <div class="load-rows" id="loadRows" role="list" aria-label="Daftar beban kelas">
+            <!-- Populated by dosen.js -->
+          </div>
+
+          <!-- Legend -->
+          <div class="load-legend" aria-label="Keterangan warna beban">
+            <span class="load-legend__item"><span class="dot dot--success" aria-hidden="true"></span> Aman (&lt;60%)</span>
+            <span class="load-legend__item"><span class="dot dot--warning" aria-hidden="true"></span> Perhatian (60–89%)</span>
+            <span class="load-legend__item"><span class="dot dot--danger" aria-hidden="true"></span> Penuh (≥90%)</span>
+          </div>
+        </div>
+
+        <!-- ── CREATE ASSIGNMENT FORM ── -->
+        <div class="card create-assignment-card" id="createAssignmentCard">
+          <h2 class="text-h3 card-title">Buat Tugas Baru</h2>
+
+          <form id="assignmentForm" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="assignTitle">Judul Tugas</label>
+              <input type="text" id="assignTitle" class="form-input" placeholder="Misal: UTS Perancangan Sistem" autocomplete="off">
+            </div>
+
+            <div class="form-group" style="margin-top:var(--space-4)">
+              <label class="form-label" for="assignClass">Kelas / Mata Kuliah</label>
+              <select id="assignClass" class="form-select">
+                <option value="">— Pilih Kelas —</option>
+                <!-- Populated by dosen.js -->
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-top:var(--space-4)">
+              <label class="form-label" for="assignType">Jenis Tugas</label>
+              <select id="assignType" class="form-select">
+                <option value="individu">Individu</option>
+                <option value="kelompok">Kelompok</option>
+                <option value="kuis">Kuis</option>
+                <option value="proyek">Proyek Akhir</option>
+              </select>
+            </div>
+
+            <div class="form-row" style="margin-top:var(--space-4)">
+              <div class="form-group">
+                <label class="form-label" for="assignDueDate">Batas Waktu</label>
+                <input type="datetime-local" id="assignDueDate" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="assignWeight">Bobot Nilai (%)</label>
+                <input type="number" id="assignWeight" class="form-input" min="1" max="100" placeholder="20">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:var(--space-4)">
+              <label class="form-label" for="assignDesc">Deskripsi Tugas</label>
+              <textarea id="assignDesc" class="form-textarea" rows="3" placeholder="Instruksi detail untuk mahasiswa..."></textarea>
+            </div>
+
+            <!-- AUTO-REJECT WARNING (hidden by default) -->
+            <div class="auto-reject-warning" id="autoRejectWarning" role="alert" aria-live="polite">
+              <div class="auto-reject-warning__icon" aria-hidden="true">⚠️</div>
+              <div class="auto-reject-warning__body">
+                <p class="auto-reject-warning__title">Kapasitas Minggu Ini Penuh</p>
+                <p class="auto-reject-warning__desc" id="autoRejectDesc">
+                  Kelas ini sudah memiliki beban maksimum tugas minggu ini.
+                </p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitAssign" style="width:100%; justify-content:center; margin-top:var(--space-3)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Berikan Tugas
+            </button>
+
+            <p class="text-xs" style="color:var(--text-tertiary); text-align:center; margin-top:var(--space-2)">
+              Sistem memverifikasi beban kelas sebelum menyimpan.
+            </p>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- ══ SECTION: USULAN TUTOR DARI MAHASISWA ══ -->
+      <section class="dosen-tutor-requests" aria-label="Usulan tutor dari mahasiswa" style="margin-bottom:var(--space-6)">
+        <div class="card no-hover">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-4)">
+            <div>
+              <h2 class="text-h3">Usulan Tutor dari Mahasiswa</h2>
+              <p class="text-sm" style="color:var(--text-secondary); margin-top:2px">Menunggu persetujuan Dosen (Target 10 Suara)</p>
+            </div>
+            <span class="badge badge--teal" id="dosenTutorReqBadge">0 Usulan</span>
+          </div>
+          <div class="dosen-tutor-req-list" id="dosenTutorReqList">
+            <!-- Populated by dosen.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ SECTION: ASSIGNMENT LIST TABLE ══ -->
+      <section class="assignment-list-section" aria-label="Daftar tugas aktif">
+        <div class="assignment-list-section__header">
+          <div>
+            <h2 class="text-h3">Daftar Tugas</h2>
+            <p class="text-sm" style="color:var(--text-secondary); margin-top:2px">Semua tugas yang sedang aktif atau baru selesai</p>
+          </div>
+          <div style="display:flex; gap:var(--space-3); align-items:center">
+            <select class="form-select" id="filterClass" aria-label="Filter berdasarkan kelas" style="width:auto; padding: 8px 36px 8px 12px; font-size:0.8125rem;">
+              <option value="">Semua Kelas</option>
+            </select>
+            <button class="btn-primary" id="newAssignBtn" style="font-size:0.8125rem; padding:8px 16px" aria-label="Buat tugas baru">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Tugas Baru
+            </button>
+          </div>
+        </div>
+        <div class="assignment-table-wrap">
+          <table class="assignment-table" id="assignmentTable">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Judul Tugas</th>
+                <th scope="col">Kelas</th>
+                <th scope="col">Batas Waktu</th>
+                <th scope="col">Jenis</th>
+                <th scope="col" style="text-align:center">Bobot</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="assignmentTableBody">
+              <!-- Populated by dosen.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main><!-- /page-content -->
+
+  </div><!-- /main-wrapper -->
+
+  <!-- ════ MODAL: PEER ROOM (fallback, mostly used in mahasiswa.html) ════ -->
+  <div class="modal-backdrop" id="peerRoomBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="text-h3" id="modalTitle">Gabung Ruang Diskusi</h3>
+        <button class="icon-btn" onclick="closeModal('peerRoomBackdrop')" aria-label="Tutup dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__footer">
+        <button class="btn-secondary" onclick="closeModal('peerRoomBackdrop')">Batal</button>
+        <button class="btn-primary" id="confirmJoinBtn">Masuk Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

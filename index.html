@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KampusLMS — Sistem manajemen pembelajaran kampus yang melindungi kesehatan mental mahasiswa melalui monitoring beban kognitif cerdas.">
+  <title>KampusLMS — Masuk ke Akun</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+
+  <!-- Scripts -->
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="login-body">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="login-split">
+
+    <!-- ═══ KIRI: BRANDING ═══ -->
+    <div class="login-brand" role="complementary" aria-label="Informasi KampusLMS">
+      <!-- Logo -->
+      <div class="login-brand__logo">
+        <div class="sidebar__logo-mark" style="width:44px; height:44px; font-size:1.25rem; background:white; color:var(--primary-600)">K</div>
+        <span class="text-h2" style="color:white">KampusLMS</span>
+      </div>
+
+      <!-- Copy -->
+      <div class="login-brand__copy">
+        <h1 class="text-h1" style="color:white; max-width:420px">
+          Belajar lebih sehat,<br>lebih teratur.
+        </h1>
+        <p class="text-body" style="color:rgba(255,255,255,0.75); max-width:360px; margin-top:var(--space-4)">
+          Sistem manajemen tugas cerdas yang melindungi kesehatan mental mahasiswa dari penumpukan beban kognitif.
+        </p>
+
+        <!-- Feature list -->
+        <div class="login-features">
+          <div class="login-feature-item">
+            <div class="login-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4"/>
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+            </div>
+            <span>Auto-reject tugas saat beban kelas penuh</span>
+          </div>
+          <div class="login-feature-item">
+            <div class="login-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <span>Peer tutoring terintegrasi</span>
+          </div>
+          <div class="login-feature-item">
+            <div class="login-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <span>Monitoring beban kognitif real-time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer brand -->
+      <p class="text-xs" style="color:rgba(255,255,255,0.45)">
+        © 2025 KampusLMS · Untuk Kesehatan Mental Akademik
+      </p>
+    </div>
+
+    <!-- ═══ KANAN: FORM LOGIN ═══ -->
+    <div class="login-form-panel">
+      <div class="login-form-wrap">
+
+        <!-- Header form -->
+        <div style="margin-bottom:var(--space-8)">
+          <h2 class="text-h2" style="margin-bottom:var(--space-2)">Masuk ke Akun</h2>
+          <p class="text-sm" style="color:var(--text-secondary)">Gunakan akreditasi resmi kampus Anda.</p>
+        </div>
+
+        <!-- Quick Demo Roles -->
+        <div class="demo-chips" role="group" aria-label="Akun demo cepat">
+          <p class="text-xs" style="color:var(--text-tertiary); margin-bottom:var(--space-2)">Demo cepat →</p>
+          <div class="demo-chips__list">
+            <button type="button" class="demo-chip" onclick="fillDemo('D001','demo123')" aria-label="Login sebagai Dosen Demo">
+              👨‍🏫 Dosen
+            </button>
+            <button type="button" class="demo-chip" onclick="fillDemo('M001','demo123')" aria-label="Login sebagai Mahasiswa Demo">
+              👨‍💻 Mahasiswa
+            </button>
+            <button type="button" class="demo-chip" onclick="fillDemo('A001','demo123')" aria-label="Login sebagai Admin Demo">
+              ⚙️ Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="login-divider">
+          <span class="text-xs" style="color:var(--text-tertiary)">atau masuk manual</span>
+        </div>
+
+        <!-- Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginId">NIM / NIDN / NIP</label>
+            <input
+              type="text"
+              id="loginId"
+              class="form-input"
+              placeholder="Misal: D001, M001, atau A001"
+              autocomplete="username"
+              aria-describedby="loginIdHint"
+            >
+            <p class="form-hint" id="loginIdHint">Gunakan prefix D (Dosen), M (Mahasiswa), atau A (Admin)</p>
+          </div>
+
+          <div class="form-group" style="margin-top:var(--space-5)">
+            <label class="form-label" for="loginPass">Password</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="loginPass"
+                class="form-input"
+                placeholder="••••••••"
+                autocomplete="current-password"
+              >
+              <button type="button" class="password-toggle" id="togglePass" aria-label="Tampilkan password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="eyeIcon">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin: var(--space-5) 0">
+            <label style="display:flex; align-items:center; gap:var(--space-2); font-size:0.8125rem; color:var(--text-secondary); cursor:pointer">
+              <input type="checkbox" id="rememberMe" style="accent-color:var(--primary-600)">
+              Ingat saya
+            </label>
+            <a href="#" class="btn-ghost" style="font-size:0.8125rem; padding:0; height:auto">Lupa password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary" id="loginSubmitBtn" style="width:100%; justify-content:center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            Masuk
+          </button>
+
+          <p class="text-xs" style="color:var(--text-tertiary); text-align:center; margin-top:var(--space-4)">
+            Dengan masuk, kamu menyetujui kebijakan privasi kampus.
+          </p>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Login Page Script -->
+  <script>
+    function fillDemo(id, pass) {
+      document.getElementById('loginId').value = id;
+      document.getElementById('loginPass').value = pass;
+      document.getElementById('loginId').classList.remove('form-input--error');
+      document.getElementById('loginPass').classList.remove('form-input--error');
+    }
+
+    // Toggle password visibility
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('togglePass');
+      const passInput = document.getElementById('loginPass');
+      if (toggleBtn && passInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isPassword = passInput.type === 'password';
+          passInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

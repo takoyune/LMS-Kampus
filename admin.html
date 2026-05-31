@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KampusLMS Dashboard Admin — Panel administrasi kampus.">
+  <title>KampusLMS — Dashboard Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="app-body">
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ════ SIDEBAR ════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigasi Admin">
+    <div class="sidebar__brand">
+      <div class="sidebar__logo-mark" aria-hidden="true">K</div>
+      <span class="sidebar__logo-text">KampusLMS</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="admin.html" class="sidebar__nav-item sidebar__nav-item--active" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Kelola Pengguna</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Mata Kuliah</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Laporan & Analitik</span>
+      </a>
+      <a href="#" class="sidebar__nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        </svg>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+    <div class="sidebar__profile">
+      <div class="sidebar__avatar" style="background:var(--secondary-100); display:grid; place-items:center; color:var(--secondary-700); font-weight:700; font-size:0.875rem;" aria-hidden="true">
+        AD
+      </div>
+      <div style="min-width:0">
+        <p class="sidebar__name">Admin Kampus</p>
+        <p class="sidebar__role">Super Admin</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════ MAIN WRAPPER ════ -->
+  <div class="main-wrapper">
+    <header class="top-header">
+      <div class="top-header__left">
+        <h1 class="text-h2">Dashboard Admin</h1>
+        <p class="text-sm" style="color:var(--text-secondary)">Semester Genap 2024/2025</p>
+      </div>
+      <div class="top-header__right">
+        <button class="icon-btn" aria-label="Notifikasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <a href="index.html" class="btn-secondary" style="font-size:0.8125rem; padding:8px 14px">Keluar</a>
+      </div>
+    </header>
+
+    <main class="page-content" style="display:flex; align-items:center; justify-content:center; min-height:60vh">
+      <div style="text-align:center; max-width:480px; padding:var(--space-8)">
+        <!-- Illustration -->
+        <div style="width:80px; height:80px; border-radius:var(--radius-xl); background:var(--primary-100); display:grid; place-items:center; margin:0 auto var(--space-6); color:var(--primary-600)">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h2 class="text-h2" style="margin-bottom:var(--space-3)">Panel Admin</h2>
+        <p class="text-body" style="color:var(--text-secondary); margin-bottom:var(--space-6)">
+          Fitur administrasi kampus sedang dalam pengembangan. Panel ini akan mencakup manajemen pengguna, pengaturan kuota beban SKS, laporan analitik, dan konfigurasi sistem.
+        </p>
+        <div style="display:flex; gap:var(--space-3); justify-content:center; flex-wrap:wrap">
+          <span class="badge badge--primary">👥 Manajemen Pengguna</span>
+          <span class="badge badge--teal">📊 Analitik Beban</span>
+          <span class="badge badge--warning">⚙️ Konfigurasi Sistem</span>
+          <span class="badge badge--success">📋 Laporan SKS</span>
+        </div>
+        <div style="margin-top:var(--space-8); display:flex; gap:var(--space-3); justify-content:center">
+          <a href="dosen.html" class="btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Dashboard Dosen
+          </a>
+          <a href="mahasiswa.html" class="btn-secondary">
+            Dashboard Mahasiswa
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

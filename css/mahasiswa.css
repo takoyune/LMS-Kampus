@@ -1,0 +1,286 @@
+/* ============================================================
+   mahasiswa.css — KampusLMS Dashboard Mahasiswa (v2)
+   Includes: Timeline, Official Tutor Schedule, E-Learning Integration
+   ============================================================ */
+
+/* ── BENTO GRIDS ── */
+.bento-grid--mhs-stats { grid-template-columns: repeat(4, 1fr); }
+.bento-grid--mhs-main  { display: grid; grid-template-columns: 1.8fr 1fr; gap: var(--space-4); align-items: start; }
+
+/* ══════════════════════════════════════════════
+   SIDEBAR SPECIAL ITEMS
+   ══════════════════════════════════════════════ */
+.sidebar__nav-item--teal {
+  color: var(--teal-600) !important;
+}
+.sidebar__nav-item--teal:hover {
+  background: var(--teal-100) !important;
+  color: var(--teal-600) !important;
+}
+.sidebar__nav-item--elearn {
+  color: var(--primary-600) !important;
+  border-top: 1px solid var(--secondary-300);
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+}
+.sidebar__nav-item--elearn:hover { background: var(--primary-50) !important; }
+
+/* ══════════════════════════════════════════════
+   TASK TIMELINE
+   ══════════════════════════════════════════════ */
+.timeline-card { display: flex; flex-direction: column; }
+.timeline-card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-3); }
+.timeline-filter { display: flex; gap: var(--space-2); }
+.filter-btn {
+  padding: 5px 14px; border-radius: var(--radius-full);
+  border: 1.5px solid var(--secondary-300); background: transparent;
+  font-family: inherit; font-size: 0.75rem; font-weight: 500;
+  color: var(--text-secondary); cursor: pointer; transition: var(--transition-fast); white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--primary-600); color: var(--primary-600); }
+.filter-btn--active { background: var(--primary-100); border-color: var(--primary-600); color: var(--primary-600); font-weight: 600; }
+
+.timeline { display: flex; flex-direction: column; }
+.timeline-item { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-4); transition: opacity 0.25s ease, transform 0.25s ease; }
+.timeline-item__marker { display: flex; flex-direction: column; align-items: center; padding-top: 2px; }
+.timeline-marker {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; z-index: 1; transition: var(--transition-fast);
+}
+.timeline-marker--danger  { background: var(--error-100);   color: var(--error-600);   border: 2px solid var(--error-500); }
+.timeline-marker--primary { background: var(--primary-100); color: var(--primary-600); border: 2px solid var(--primary-600); }
+.timeline-marker--success { background: var(--success-100); color: var(--success-600); border: 2px solid var(--success-500); }
+.timeline-line { width: 2px; background: var(--secondary-300); flex: 1; margin-top: var(--space-2); min-height: 24px; border-radius: 1px; }
+.timeline-item__body { margin-bottom: var(--space-5); transition: var(--transition-base); }
+.timeline-item--done .timeline-item__body { opacity: 0.6; border: 1px dashed var(--secondary-300) !important; box-shadow: none !important; }
+.timeline-item--done .timeline-item__body:hover { box-shadow: none !important; transform: none !important; }
+.timeline-item--urgent .timeline-item__body { border-left: 3px solid var(--error-500) !important; }
+.timeline-item__top { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); align-items: flex-start; }
+.task-progress { margin-bottom: var(--space-4); }
+.task-progress__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+.peer-cta { display: flex; align-items: center; justify-content: space-between; background: var(--teal-100); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); gap: var(--space-3); flex-wrap: wrap; border: 1px solid rgba(20,184,166,0.2); }
+.peer-cta__info { display: flex; flex-direction: column; gap: 4px; }
+.peer-cta__btn { flex-shrink: 0; font-size: 0.8125rem; padding: 7px 14px; }
+.timeline-item__actions { display: flex; gap: var(--space-3); justify-content: flex-end; flex-wrap: wrap; }
+.stat-card__delta--danger { color: var(--error-600); }
+.stat-card__delta--teal   { color: var(--teal-600); }
+
+/* ══════════════════════════════════════════════
+   JADWAL TUTOR SEBAYA RESMI
+   ══════════════════════════════════════════════ */
+.peer-panel { display: flex; flex-direction: column; gap: var(--space-4); }
+.peer-panel__header { display: flex; justify-content: space-between; align-items: flex-start; }
+
+/* Official badge strip */
+.tutor-official-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--primary-50); color: var(--primary-600);
+  border: 1px solid var(--primary-100);
+  border-radius: var(--radius-full);
+  padding: 4px 12px; font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Day header */
+.tutor-schedule-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.tutor-day-header { padding: var(--space-2) 0 var(--space-1); }
+.tutor-day-label {
+  font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.tutor-day-label--past { color: var(--text-tertiary); }
+
+/* ── Tutor Card ── */
+.tutor-card {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--secondary-300);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  transition: var(--transition-fast);
+  position: relative;
+}
+.tutor-card:hover { border-color: var(--teal-500); background: var(--teal-100); box-shadow: var(--shadow-sm); }
+.tutor-card--live  { border-color: var(--teal-500); background: var(--teal-100); box-shadow: 0 0 0 3px rgba(20,184,166,0.12); }
+.tutor-card--done  { opacity: 0.6; }
+.tutor-card--done:hover { opacity: 0.8; }
+
+/* Tutor Avatar */
+.tutor-avatar {
+  width: 38px; height: 38px; border-radius: var(--radius-full);
+  background: var(--primary-100); color: var(--primary-600);
+  font-size: 0.625rem; font-weight: 700; display: grid; place-items: center;
+  flex-shrink: 0; position: relative; border: 2px solid var(--bg-surface);
+}
+.tutor-avatar--live {
+  background: var(--teal-100); color: var(--teal-600);
+  border-color: var(--teal-500);
+}
+.tutor-avatar--lg { width: 48px; height: 48px; font-size: 0.75rem; }
+.tutor-avatar__pulse {
+  position: absolute; top: -2px; right: -2px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--teal-500); border: 2px solid var(--bg-surface);
+  animation: pulse 1.5s infinite;
+}
+
+/* Card body */
+.tutor-card__left { padding-top: 2px; }
+.tutor-card__body { flex: 1; min-width: 0; }
+.tutor-card__top  { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+.tutor-card__badges { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.tutor-card__topic { font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-1); line-height: 1.3; }
+.tutor-card__meta  { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: var(--space-2); }
+.meta-sep { color: var(--text-tertiary); margin: 0 4px; }
+
+/* Mode badge */
+.tutor-mode-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.625rem; font-weight: 600; padding: 2px 8px;
+  border-radius: var(--radius-full); white-space: nowrap; letter-spacing: 0.02em;
+}
+.tutor-mode-badge--online  { background: var(--primary-50);   color: var(--primary-600); }
+.tutor-mode-badge--offline { background: var(--secondary-100); color: var(--secondary-500); }
+
+/* Info row */
+.tutor-card__info-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.tutor-info-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.6875rem; color: var(--text-secondary);
+  background: var(--bg-elevated); border-radius: var(--radius-sm);
+  padding: 3px 8px; white-space: nowrap;
+}
+.tutor-info-chip--supervisor { color: var(--primary-600); background: var(--primary-50); }
+
+/* Kuota bar */
+.tutor-kuota { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.tutor-kuota__bar { height: 4px; background: var(--secondary-100); border-radius: 2px; flex: 1; overflow: hidden; }
+.tutor-kuota__fill { height: 100%; background: var(--teal-500); border-radius: 2px; transition: width 0.6s cubic-bezier(0.16,1,0.3,1); }
+.tutor-kuota__fill--full { background: var(--error-500); }
+
+.tutor-card__note {
+  display: flex; align-items: flex-start; gap: 6px;
+  font-size: 0.6875rem; color: var(--warning-600);
+  background: var(--warning-100); border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3); line-height: 1.5;
+}
+
+/* Action buttons col */
+.tutor-card__actions {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  align-items: flex-end; flex-shrink: 0; padding-top: 2px;
+}
+.tutor-join-btn { white-space: nowrap; }
+
+/* Modal info grid */
+.tutor-modal-info-item {
+  background: var(--bg-elevated); border-radius: var(--radius-md); padding: var(--space-3);
+}
+
+/* ══════════════════════════════════════════════
+   E-LEARNING INTEGRATION CARD
+   ══════════════════════════════════════════════ */
+.elearn-integration-card { padding: 0; overflow: hidden; }
+
+.elearn-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--secondary-300);
+  gap: var(--space-4); flex-wrap: wrap;
+}
+.elearn-header__left  { display: flex; align-items: center; gap: var(--space-4); }
+.elearn-header__right { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+
+.elearn-logo-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-md);
+  background: var(--primary-600); color: white;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+
+/* Sync status */
+.sync-status { display: flex; align-items: center; gap: var(--space-2); }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sync-dot--synced  { background: var(--success-500); }
+.sync-dot--syncing { background: var(--warning-500); animation: pulse 1s infinite; }
+.sync-dot--error   { background: var(--error-500); }
+.sync-dot--never   { background: var(--secondary-300); }
+
+/* Body: 2 columns */
+.elearn-body {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+}
+.elearn-col { padding: var(--space-6); }
+.elearn-divider-v { width: 1px; background: var(--secondary-300); margin: var(--space-4) 0; }
+
+/* Course items */
+.elearn-courses-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.elearn-course-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--bg-elevated); border: 1.5px solid transparent;
+  text-decoration: none; transition: var(--transition-fast); gap: var(--space-3);
+}
+.elearn-course-item:hover { border-color: var(--primary-500); background: var(--primary-50); }
+.elearn-course-item__left  { display: flex; align-items: center; gap: var(--space-3); }
+.elearn-course-item__right { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
+.elearn-course-icon {
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  background: var(--primary-100); color: var(--primary-600);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.elearn-new-badge {
+  font-size: 0.625rem; font-weight: 700; padding: 2px 8px;
+  border-radius: var(--radius-full); background: var(--error-500); color: white;
+  white-space: nowrap;
+}
+.elearn-course-progress { display: flex; align-items: center; gap: var(--space-2); }
+.elearn-course-progress__bar { width: 48px; height: 4px; background: var(--secondary-100); border-radius: 2px; overflow: hidden; }
+.elearn-course-progress__fill { height: 100%; background: var(--primary-500); border-radius: 2px; }
+
+/* Notification items */
+.elearn-notifs-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.elearn-notif-item {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--bg-elevated); border: 1.5px solid transparent;
+  text-decoration: none; transition: var(--transition-fast);
+}
+.elearn-notif-item:hover { border-color: var(--secondary-300); background: var(--bg-surface); box-shadow: var(--shadow-xs); }
+.elearn-notif-icon {
+  width: 28px; height: 28px; border-radius: var(--radius-sm);
+  display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+}
+.elearn-notif-icon--primary { background: var(--primary-100); color: var(--primary-600); }
+.elearn-notif-icon--teal    { background: var(--teal-100);    color: var(--teal-600); }
+.elearn-notif-icon--warning { background: var(--warning-100); color: var(--warning-600); }
+.elearn-notif-icon--neutral { background: var(--secondary-100); color: var(--secondary-500); }
+.elearn-notif-body { flex: 1; min-width: 0; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════ */
+@media (max-width: 1200px) {
+  .bento-grid--mhs-stats { grid-template-columns: repeat(2, 1fr); }
+  .elearn-body { grid-template-columns: 1fr; }
+  .elearn-divider-v { width: 100%; height: 1px; margin: 0 var(--space-6); }
+}
+
+@media (max-width: 1024px) {
+  .bento-grid--mhs-main { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .elearn-header { flex-direction: column; align-items: flex-start; }
+  .elearn-header__right { width: 100%; }
+  .tutor-card { flex-direction: column; }
+  .tutor-card__actions { flex-direction: row; align-items: center; }
+}
+
+@media (max-width: 640px) {
+  .bento-grid--mhs-stats { grid-template-columns: 1fr 1fr; }
+  .timeline-card__header { flex-direction: column; align-items: flex-start; }
+  .timeline-item { grid-template-columns: 32px 1fr; gap: var(--space-3); }
+  .timeline-item__top { flex-direction: column; gap: var(--space-2); }
+  .peer-cta { flex-direction: column; align-items: flex-start; }
+}
