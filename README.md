@@ -1,6 +1,8 @@
 # KampusLMS — Prototype
 
 > **Learning Management System Kampus** dengan monitoring beban kognitif mahasiswa dan sistem peer tutoring terintegrasi.
+> 
+> 🌐 **Live Demo:** [https://takoyune.github.io/LMS-Kampus/](https://takoyune.github.io/LMS-Kampus/)
 
 ---
 
